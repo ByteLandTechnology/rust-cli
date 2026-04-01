@@ -1,0 +1,19 @@
+{
+  "skillId": "create-cli-skill",
+  "sourceRepository": "byteland-app/rust-cli-skill",
+  "publishedPaths": [
+    "SKILL.md",
+    "README.md",
+    "constitution.md",
+    "instructions",
+    "templates",
+    "CHANGELOG.md"
+  ],
+  "sourceVersion": "1.0.0",
+  "sourceGitTag": "v1.0.0",
+  "sourceCommitSha": "c5e66ea468cfbe55793475e1ebc49c7ee3992d13",
+  "destinationDirectory": "",
+  "destinationBranch": "main",
+  "mirrorMode": "exact_mirror",
+  "publishedAt": "2026-04-01T08:36:23.772Z"
+}
