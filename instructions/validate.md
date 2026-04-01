@@ -3,7 +3,7 @@
 ## Purpose
 
 Inspect an existing Rust CLI Skill project for compliance with the
-create-cli-skill constitution and report the results as a structured markdown
+rust-cli constitution and report the results as a structured markdown
 table in the conversation. The validation workflow must cover both the original
 structure/build rules and the runtime-conventions surface introduced by feature
 `002-cli-runtime-conventions`.

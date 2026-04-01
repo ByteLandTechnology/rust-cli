@@ -12,7 +12,7 @@ The compiled binary will be at `target/release/{{SKILL_NAME}}`.
 
 ## Runtime Conventions
 
-This scaffold follows the shared create-cli-skill runtime contract:
+This scaffold follows the shared rust-cli runtime contract:
 
 - `--help` stays plain text only
 - `help` returns structured help in YAML, JSON, or TOML

@@ -1,6 +1,6 @@
-# create-cli-skill
+# rust-cli
 
-`create-cli-skill` is a document-first Skill package that teaches an Agent how
+`rust-cli` is a document-first Skill package that teaches an Agent how
 to scaffold, validate, and extend Rust-based CLI Skills that follow the local
 constitution.
 

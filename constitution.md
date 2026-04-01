@@ -25,7 +25,7 @@ Templates requiring updates:
 Deferred TODOs: None
 -->
 
-# create-cli-skill Constitution
+# rust-cli Constitution
 
 ## Core Principles
 
@@ -380,7 +380,7 @@ using the speckit methodology:
 ## Governance
 
 This Constitution governs all CLI-based Skill development under the
-`create-cli-skill` project. It supersedes any conflicting guidance in
+`rust-cli` project. It supersedes any conflicting guidance in
 individual feature plans, README files, or verbal conventions.
 
 **Amendment procedure:**

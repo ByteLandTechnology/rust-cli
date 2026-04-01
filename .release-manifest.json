@@ -1,5 +1,5 @@
 {
-  "skillId": "create-cli-skill",
+  "skillId": "rust-cli",
   "sourceRepository": "byteland-app/rust-cli-skill",
   "publishedPaths": [
     "SKILL.md",
@@ -9,11 +9,11 @@
     "templates",
     "CHANGELOG.md"
   ],
-  "sourceVersion": "1.0.0",
-  "sourceGitTag": "v1.0.0",
-  "sourceCommitSha": "c5e66ea468cfbe55793475e1ebc49c7ee3992d13",
+  "sourceVersion": "1.1.0",
+  "sourceGitTag": "v1.1.0",
+  "sourceCommitSha": "1ab605c470a959db5b21a595560b46b242ce19ff",
   "destinationDirectory": "",
   "destinationBranch": "main",
   "mirrorMode": "exact_mirror",
-  "publishedAt": "2026-04-01T08:36:23.772Z"
+  "publishedAt": "2026-04-01T08:48:41.916Z"
 }

@@ -135,7 +135,7 @@ pub fn resolve_runtime_locations(
     overrides: &RuntimeOverrides,
     log_enabled: bool,
 ) -> Result<RuntimeLocations> {
-    let project_dirs = ProjectDirs::from("com", "create-cli-skill", "{{SKILL_NAME_PASCAL}}")
+    let project_dirs = ProjectDirs::from("com", "rust-cli", "{{SKILL_NAME_PASCAL}}")
         .ok_or_else(|| anyhow!("failed to resolve platform project directories"))?;
 
     let data_dir = overrides

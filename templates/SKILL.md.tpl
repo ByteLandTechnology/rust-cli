@@ -1,3 +1,8 @@
+---
+name: '{{SKILL_NAME}}'
+description: '{{DESCRIPTION}}.'
+---
+
 # {{SKILL_NAME}}
 
 ## Description
@@ -23,26 +28,26 @@
 
 ### Global Options
 
-| Flag | Type | Default | Description |
-|------|------|---------|-------------|
-| `--format`, `-f` | `yaml` \| `json` \| `toml` | `yaml` | Structured output format for one-shot commands and structured help |
-| `--help`, `-h` | — | — | Plain-text help only; never emits YAML/JSON/TOML |
-| `--config-dir` | `PATH` | platform default | Override the configuration directory |
-| `--data-dir` | `PATH` | platform default | Override the durable data directory |
-| `--state-dir` | `PATH` | derived from data | Override the runtime state directory |
-| `--cache-dir` | `PATH` | platform default | Override the cache directory |
-| `--log-dir` | `PATH` | `state/logs` when enabled | Override the optional log directory |
-| `--version`, `-V` | — | — | Print version and exit |
+| Flag              | Type                       | Default                   | Description                                                        |
+| ----------------- | -------------------------- | ------------------------- | ------------------------------------------------------------------ |
+| `--format`, `-f`  | `yaml` \| `json` \| `toml` | `yaml`                    | Structured output format for one-shot commands and structured help |
+| `--help`, `-h`    | —                          | —                         | Plain-text help only; never emits YAML/JSON/TOML                   |
+| `--config-dir`    | `PATH`                     | platform default          | Override the configuration directory                               |
+| `--data-dir`      | `PATH`                     | platform default          | Override the durable data directory                                |
+| `--state-dir`     | `PATH`                     | derived from data         | Override the runtime state directory                               |
+| `--cache-dir`     | `PATH`                     | platform default          | Override the cache directory                                       |
+| `--log-dir`       | `PATH`                     | `state/logs` when enabled | Override the optional log directory                                |
+| `--version`, `-V` | —                          | —                         | Print version and exit                                             |
 
 ### Commands
 
-| Command | Kind | Purpose |
-|---------|------|---------|
-| `help` | leaf | Return structured help for the requested command path |
-| `run` | leaf | Execute the generated leaf command |
-| `paths` | leaf | Inspect config/data/state/cache and optional log directories |
-| `context show` | leaf | Display the current Active Context and effective values |
-| `context use` | leaf | Persist selectors or ambient cues as the Active Context |
+| Command        | Kind | Purpose                                                      |
+| -------------- | ---- | ------------------------------------------------------------ |
+| `help`         | leaf | Return structured help for the requested command path        |
+| `run`          | leaf | Execute the generated leaf command                           |
+| `paths`        | leaf | Inspect config/data/state/cache and optional log directories |
+| `context show` | leaf | Display the current Active Context and effective values      |
+| `context use`  | leaf | Persist selectors or ambient cues as the Active Context      |
 
 ## Input
 
@@ -112,11 +117,11 @@ override_mechanisms:
 
 ## Errors
 
-| Exit Code | Meaning |
-|-----------|---------|
-| `0` | Success or plain-text help |
-| `1` | Unexpected runtime failure |
-| `2` | Structured usage or validation error |
+| Exit Code | Meaning                              |
+| --------- | ------------------------------------ |
+| `0`       | Success or plain-text help           |
+| `1`       | Unexpected runtime failure           |
+| `2`       | Structured usage or validation error |
 
 Structured errors preserve the selected output format and include at least
 stable `code` and `message` fields.
@@ -162,4 +167,4 @@ $ {{SKILL_NAME}} run demo-input --selector provider=preview
 
 ---
 
-*Created: {{CURRENT_DATE}}*
+_Created: {{CURRENT_DATE}}_

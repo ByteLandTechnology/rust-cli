@@ -1,6 +1,11 @@
-# create-cli-skill
+---
+name: rust-cli
+description: Scaffold, validate, and extend Rust-based CLI Skills that follow the rust-cli constitution and shared runtime contract.
+---
 
-A platform-agnostic Skill that enables any LLM Agent to scaffold, validate, and extend CLI Skill projects compliant with the create-cli-skill constitution v1.2.0.
+# rust-cli
+
+A platform-agnostic Skill that enables any LLM Agent to scaffold, validate, and extend CLI Skill projects compliant with the rust-cli constitution v1.2.0.
 
 ## What This Skill Does
 
