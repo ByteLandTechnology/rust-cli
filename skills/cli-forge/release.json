@@ -1,0 +1,46 @@
+{
+  "artifacts": [
+    {
+      "archive_filename": "cli-forge-1.3.1-x86_64-unknown-linux-gnu.tar.gz",
+      "archive_path": "skills/cli-forge/cli-forge-1.3.1-x86_64-unknown-linux-gnu.tar.gz",
+      "artifact_origin": "cargo_build",
+      "binary_name": "cli-forge",
+      "required": true,
+      "target_variant": "x86_64-unknown-linux-gnu"
+    },
+    {
+      "archive_filename": "cli-forge-1.3.1-aarch64-apple-darwin.tar.gz",
+      "archive_path": "skills/cli-forge/cli-forge-1.3.1-aarch64-apple-darwin.tar.gz",
+      "artifact_origin": "cargo_build",
+      "binary_name": "cli-forge",
+      "required": true,
+      "target_variant": "aarch64-apple-darwin"
+    }
+  ],
+  "checksums": [
+    {
+      "checksum_filename": "cli-forge-1.3.1-x86_64-unknown-linux-gnu.tar.gz.sha256",
+      "checksum_path": "skills/cli-forge/cli-forge-1.3.1-x86_64-unknown-linux-gnu.tar.gz.sha256",
+      "sha256": "53f0170e002c7e373acd9bc3e99fac75f497473e2fcb63ecddfcfe3c015e1503",
+      "target_variant": "x86_64-unknown-linux-gnu"
+    },
+    {
+      "checksum_filename": "cli-forge-1.3.1-aarch64-apple-darwin.tar.gz.sha256",
+      "checksum_path": "skills/cli-forge/cli-forge-1.3.1-aarch64-apple-darwin.tar.gz.sha256",
+      "sha256": "c18f8a61829071adf10b10cbb6ad957f7abda08f373a31a5f5cb51987dbe61b1",
+      "target_variant": "aarch64-apple-darwin"
+    }
+  ],
+  "current_version": "1.3.1",
+  "publication_path": "skills/cli-forge",
+  "skill_id": "cli-forge",
+  "source_commit_sha": "884e47945a50bf912c135884ca5b5c9c8b9c4553",
+  "source_release_reference": "https://github.com/byteland-app/rust-cli-skill/releases/tag/v1.3.1",
+  "source_release_tag": "v1.3.1",
+  "synthetic_rehearsal_notice": null,
+  "target_variants": [
+    "x86_64-unknown-linux-gnu",
+    "aarch64-apple-darwin"
+  ],
+  "updated_at": "2026-04-02T07:27:35.948Z"
+}
