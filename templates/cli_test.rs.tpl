@@ -1,3 +1,7 @@
+//! Baseline CLI contract and integration tests for the generated package
+//! layout. Overlay-specific fixtures stay package-local to the generated
+//! project when enabled.
+
 use assert_cmd::Command;
 use predicates::prelude::*;
 use std::fs;

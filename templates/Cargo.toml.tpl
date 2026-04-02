@@ -5,6 +5,9 @@ edition = "{{RUST_EDITION}}"
 description = "{{DESCRIPTION}}"
 authors = ["{{AUTHOR}}"]
 
+# The package description is the canonical one-line purpose summary approved by
+# the rust-cli description stage. Keep README/help/SKILL.md aligned with it.
+
 [dependencies]
 clap = { version = "4", features = ["derive"] }
 serde = { version = "1", features = ["derive"] }

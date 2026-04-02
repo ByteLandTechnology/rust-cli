@@ -1,3 +1,6 @@
+//! Optional streaming overlay for the generated package layout. This module is
+//! package-local to generated skills when streaming is enabled.
+
 use crate::Format;
 use anyhow::{bail, Context, Result};
 use serde::Serialize;

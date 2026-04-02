@@ -1,3 +1,6 @@
+//! Optional REPL overlay for the generated package layout. This module is
+//! package-local to generated skills when REPL support is enabled.
+
 use crate::context::{
     build_context_state, inspect_context, load_active_context, parse_selector,
     persist_active_context, resolve_effective_context, ActiveContextState,

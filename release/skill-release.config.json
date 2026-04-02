@@ -1,0 +1,40 @@
+{
+  "sourceSkillId": "rust-cli",
+  "sourceRepositoryContent": [
+    "SKILL.md",
+    "README.md",
+    "constitution.md",
+    "stages",
+    "instructions",
+    "templates",
+    "docs/release/skill-release-runbook.md",
+    ".github/workflows/release.yml",
+    "release/skill-release.config.json",
+    "scripts/release",
+    ".releaserc.json",
+    "package.json",
+    "package-lock.json",
+    "CHANGELOG.md"
+  ],
+  "destinationRepository": "REPLACE_WITH_OWNER/REPO",
+  "destinationRepositoryEnv": "SKILL_RELEASE_DESTINATION_REPOSITORY",
+  "destinationBranch": "main",
+  "destinationDirectory": "",
+  "metadataFilename": ".release-manifest.json",
+  "destinationTokenEnv": "DESTINATION_REPOSITORY_TOKEN",
+  "mirrorExcludes": [".specify", "specs", ".work"],
+  "generatedPackageBoundary": {
+    "packageLocalSupportExamples": [
+      "packaging-ready metadata",
+      "support fixtures",
+      "artifact manifests"
+    ],
+    "repositoryOwnedAutomation": [
+      ".github/workflows/release.yml",
+      "release/skill-release.config.json",
+      "scripts/release",
+      ".releaserc.json",
+      "package.json"
+    ]
+  }
+}

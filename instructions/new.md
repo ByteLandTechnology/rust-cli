@@ -7,7 +7,8 @@ structure, and working boilerplate that compiles and passes linting without any
 manual modification. The scaffolded CLI must include the shared runtime
 conventions from this Skill package: plain-text `--help`, structured `help`,
 stable structured errors, runtime-directory helpers, and Active Context
-boilerplate.
+boilerplate. This operation consumes the description contract approved by the
+earlier `description` stage; it does not invent a competing skill summary.
 
 ## Inputs
 
@@ -18,11 +19,12 @@ boilerplate.
 | `version`      | No       | Semver string                             | `0.1.0`                   | Initial version.                                                                    |
 | `rust_edition` | No       | Year string                               | `2024`                    | Rust edition for `Cargo.toml`.                                                      |
 
-**Agent-generated fields** (do NOT ask the user for these):
+**Description contract fields** (carry them in from `description`; do NOT ask the user
+for these again during scaffold):
 
-| Field         | How to Generate                                                                                                     |
-| ------------- | ------------------------------------------------------------------------------------------------------------------- |
-| `description` | Write a one-line sentence summarizing the Skill's purpose, based on the user's request context. No trailing period. |
+| Field         | How to Generate                                                                                                                                                |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `description` | Use the approved one-line purpose summary from the `description` stage. Keep it identical across Cargo, `SKILL.md`, README, and help text. No trailing period. |
 
 ## Pre-Checks
 
@@ -65,6 +67,11 @@ Create the following directories:
 └── tests/
 ```
 
+This baseline package layout is the minimum generated skill output. Later
+capability overlays may add package-local support files or metadata, but
+repository-owned CI workflows, release scripts, and release automation are not
+copied into generated skill directories by default.
+
 ### Step 2: Expand Templates
 
 For each template file, read it from the `templates/` directory in this Skill package, replace all `{{TOKEN_NAME}}` placeholders with actual values, and write the expanded file to the target path.
@@ -81,6 +88,13 @@ For each template file, read it from the `templates/` directory in this Skill pa
 | `templates/README.md.tpl`   | `{skill_name}/README.md`         |
 
 **Important**: After expansion, verify no `{{` or `}}` token markers remain in any generated file. If any remain, you missed a token — go back and fix it.
+
+The expanded files must reuse one approved description contract:
+
+- `Cargo.toml` package description
+- `SKILL.md` frontmatter and `## Description`
+- `README.md` overview
+- structured and plain-text help summaries
 
 If `author` was omitted:
 
@@ -114,6 +128,11 @@ After writing all files, verify:
    - `help run --format yaml` should return structured help.
    - `paths` should document user-scoped runtime directories.
    - `context show` should expose the generated Active Context surface.
+7. **Package boundary is respected**:
+   - The generated project contains only the documented baseline files plus
+     any package-local support files required by enabled capabilities.
+   - Repository-owned CI workflows, release scripts, and release automation are
+     not copied into the generated project.
 
 If any check fails, fix the generated files and re-verify.
 

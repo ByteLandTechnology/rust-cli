@@ -1,115 +1,154 @@
 ---
 name: rust-cli
-description: Scaffold, validate, and extend Rust-based CLI Skills that follow the rust-cli constitution and shared runtime contract.
+description: 'Umbrella guide for the rust-cli skill family: route Rust CLI Skill work through intake, description, scaffolding, feature extension, validation, and publish/release while preserving the constitution, package layout contract, and packaging boundaries.'
 ---
 
 # rust-cli
 
-A platform-agnostic Skill that enables any LLM Agent to scaffold, validate, and extend CLI Skill projects compliant with the rust-cli constitution v1.2.0.
+Use this umbrella skill when you need one entrypoint for the full rust-cli
+development workflow and want to resume from the current stage instead of
+re-reading every operation document from scratch.
 
-## What This Skill Does
+This file is the router and shared contract for the rust-cli skill family. The
+phase-specific skills under `stages/` hold the stage instructions. Treat
+`constitution.md`, `instructions/*.md`, and the release runbook assets as the
+canonical detailed references.
 
-This Skill is a document package — not a compiled program. It provides:
+## Phase Skill Family
 
-1. **Operation instructions** that tell you (the Agent) exactly how to perform each operation step-by-step.
-2. **Template files** (`.tpl`) containing Rust source code with placeholder tokens that you expand during scaffolding.
-3. **A constitution reference** defining the engineering standards all generated CLI Skills must follow.
+| Phase skill                                                    | Use it when                                                                                                                                                                                  | Canonical references                                                                                                                                                                                                                                         | Primary outcome                                                                                                                                      |
+| -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`rust-cli-intake`](stages/rust-cli-intake/SKILL.md)           | You need to classify the work as scaffold, extend, validate, or publish; confirm required inputs; and load the shared rules before changing a project.                                       | [`constitution.md`](constitution.md), [`instructions/new.md`](instructions/new.md), [`instructions/add-feature.md`](instructions/add-feature.md), [`instructions/validate.md`](instructions/validate.md)                                                     | The next stage is selected with the required inputs assembled.                                                                                       |
+| [`rust-cli-description`](stages/rust-cli-description/SKILL.md) | The workflow needs one authoritative description contract before scaffold, extend, validate, or publish surfaces change.                                                                     | [`instructions/new.md`](instructions/new.md), [`instructions/add-feature.md`](instructions/add-feature.md), [`constitution.md`](constitution.md)                                                                                                             | The approved purpose summary, positioning statement, and downstream description surfaces are aligned.                                                |
+| [`rust-cli-scaffold`](stages/rust-cli-scaffold/SKILL.md)       | You are creating a new Rust CLI Skill project from this package and already have an approved description contract from the earlier `description` stage.                                      | [`instructions/new.md`](instructions/new.md), [`constitution.md`](constitution.md)                                                                                                                                                                           | A new scaffolded project exists, reuses the approved description contract, and is ready for validation.                                              |
+| [`rust-cli-extend`](stages/rust-cli-extend/SKILL.md)           | You are adding `stream` or `repl` support to an existing scaffolded project.                                                                                                                 | [`instructions/add-feature.md`](instructions/add-feature.md), [`constitution.md`](constitution.md)                                                                                                                                                           | The requested feature is added without breaking the shared runtime contract.                                                                         |
+| [`rust-cli-validate`](stages/rust-cli-validate/SKILL.md)       | You need to audit an existing project, or you have just scaffolded or extended one and need a compliance report.                                                                             | [`instructions/validate.md`](instructions/validate.md), [`constitution.md`](constitution.md)                                                                                                                                                                 | A validation report states whether the project is compliant, usable with warnings, or blocked by errors.                                             |
+| [`rust-cli-publish`](stages/rust-cli-publish/SKILL.md)         | You are closing the workflow after validation, preparing a release, rehearsing the destination mirror, checking destination configuration, or following the supported real publication path. | [`docs/release/skill-release-runbook.md`](docs/release/skill-release-runbook.md), [`.github/workflows/release.yml`](.github/workflows/release.yml), [`release/skill-release.config.json`](release/skill-release.config.json), [`package.json`](package.json) | The package ends in `report_only`, dry-run review, rehearsal, or the supported GitHub Actions release path with the right destination configuration. |
 
-You read the instructions, follow the steps, and produce working CLI Skill projects for the user.
+## Shared Guardrails
 
-The generated projects produced from this package now share a stronger runtime
-contract:
+- Treat `constitution.md` as the top-level ruleset whenever an instruction file
+  leaves room for interpretation.
+- Reuse `instructions/new.md`, `instructions/add-feature.md`, and
+  `instructions/validate.md` as the source of truth for detailed step lists,
+  exact checks, and file-level expectations.
+- Preserve the shared runtime contract in every generated or modified project:
+  plain-text `--help`, structured `help`, stable structured errors,
+  user-scoped runtime directories, and the Active Context surface.
+- Keep one approved description contract across Cargo metadata, `SKILL.md`,
+  README, help text, and publish-facing summaries. The `description` stage owns
+  that contract.
+- Keep the generated package layout explicit: generated skills may include
+  package-local packaging-ready metadata or support fixtures when a supported
+  capability requires them, but repository-owned CI workflows, release scripts,
+  and release automation remain outside generated skill outputs.
+- Do not invent workflows beyond the package's supported capability boundary:
+  create a new project, extend it with `stream` or `repl`, validate it, or
+  publish it through the documented release assets.
+- When resuming work, return to the earliest incomplete stage instead of
+  stacking new work on top of a broken scaffold.
+- After scaffolding or extending a project, finish with validation before
+  reporting the work as complete.
+- Treat local `release:dry-run`, exact-mirror rehearsal, and the real GitHub
+  Actions release workflow as different stages of confidence. Do not describe
+  a local dry run or rehearsal as if it performed the production publish.
 
-- `--help` remains plain-text only, while structured help is exposed through a
-  `help` subcommand
-- one-shot structured output stays YAML-first with `--format yaml|json|toml`
-- generated CLIs document and expose user-scoped runtime directories plus an
-  inspectable `Active Context`
-- optional REPL mode remains human-oriented, with plain-text REPL help,
-  history, completion, and documented structured-result behavior when
-  supported
+## Stage Selection
 
-## Available Operations
+Choose the phase skill using the user request plus the current project state:
 
-### 1. Scaffold a New CLI Skill — `new`
+1. Use `intake` when the request is ambiguous, when inputs are incomplete, or
+   when you need to decide whether the work is `new`, `extend`, `validate`, or
+   `publish`.
+2. Use `description` after `intake` whenever the work creates a new generated
+   skill or changes the generated skill's user-facing contract.
+3. Use `scaffold` when the user wants a brand-new Rust CLI Skill project and no
+   valid project directory exists yet for that work, after the `description`
+   stage has approved the description contract.
+4. Use `extend` when a scaffolded project already exists and the user wants to
+   add `stream` or `repl`, or when description-impacting work must continue
+   into feature changes after the `description` stage.
+5. Use `validate` when the user explicitly asks for compliance checking, or
+   after scaffold/extend work to verify the result.
+6. Use `publish` when validation has succeeded and the workflow needs its final
+   closure, or when the user explicitly wants a release, a release dry run, a
+   destination-config check, or an exact-mirror rehearsal.
 
-**Instruction**: [instructions/new.md](instructions/new.md)
+If more than one phase seems plausible, inspect the target directory and route
+to the earliest stage that is not clearly complete.
 
-Create a complete, constitution-compliant CLI Skill project from templates. The generated project compiles, passes linting, and passes formatting with zero manual fixes.
+Successful validation still routes into `publish` by default. When the user did
+not ask for release side effects, `publish` becomes a report-first closure
+stage instead of stopping at `validate`.
 
-**When to use**: The user asks you to create a new CLI Skill (e.g., "create a CLI Skill called search-web").
+## Resume Rules
 
-**What you need from the user**: A skill name (kebab-case). You generate the description yourself based on the user's request context.
+- If the target project directory does not exist yet, resume at `scaffold`.
+- If the directory exists but is missing the core scaffolded files required by
+  `instructions/add-feature.md`, do not force feature work through; return to
+  `scaffold` or treat the project as not ready for extension.
+- If the directory exists and the request is to add `stream` or `repl`, resume
+  at `extend`.
+- If the project was just scaffolded or extended, always continue into
+  `validate`.
+- If the user wants a release but the latest substantive change has not been
+  validated yet, return to `validate` before entering `publish`.
+- If validation is current and no explicit release action was requested, still
+  continue into `publish` so the workflow ends with `report_only` readiness or
+  no-publish closure.
+- If validation is already current and the work is about `release:dry-run`,
+  destination configuration, rehearsal, or the documented release path, resume
+  at `publish`.
+- If validation exposes structural issues that prevent later work from being
+  trustworthy, step back to the phase that owns the failing surface and fix it
+  there before re-running validation.
 
-### 2. Validate an Existing CLI Skill — `validate`
+## Routing Examples
 
-**Instruction**: [instructions/validate.md](instructions/validate.md)
+- New project request: route `intake` -> `description` -> `scaffold` ->
+  `validate` -> `publish` when no project directory exists yet.
+- Feature extension request: route `intake` -> `extend` -> `validate` ->
+  `publish` when the target project exists and the requested feature is
+  `stream` or `repl`, unless the request also changes the public description
+  contract.
+- Description-impacting update request: route `intake` -> `description` ->
+  `extend` -> `validate` -> `publish` when an existing generated skill changes
+  purpose, positioning, or user-facing contract.
+- Validation-oriented request: route `intake` -> `validate` -> `publish` when
+  the user wants an audit or a post-change compliance pass.
+- Publish-oriented request: route `intake` -> `publish` only when validation is
+  current; otherwise send the workflow back through `validate` first.
+- Ambiguous mixed request: choose the earliest incomplete stage instead of
+  skipping ahead to a later phase mentioned in the same prompt.
 
-Check an existing CLI Skill project against the constitution and produce a structured compliance report directly in the conversation.
+## End-to-End Flow
 
-The validation workflow now also checks help channels, structured-error shape,
-runtime-directory documentation, Active Context behavior, and REPL contract
-surfaces when those capabilities are present.
+Typical development flows are:
 
-**When to use**: The user asks you to check or validate a CLI Skill project (e.g., "validate the search-web project").
+1. New project: `intake` -> `description` -> `scaffold` -> `validate` -> `publish`
+2. Add feature: `intake` -> `extend` -> `validate` -> `publish`
+3. Description-impacting update: `intake` -> `description` -> `extend` -> `validate` -> `publish`
+4. Release preparation: `intake` -> `validate` -> `publish`
+5. Validation-only audit: `intake` -> `validate` -> `publish`
 
-**What you need from the user**: The path to the project directory.
+Move across phases without pausing unless the current phase needs missing user
+inputs or hits a blocking precondition that cannot be resolved from the repo.
 
-### 3. Add a Feature — `add-feature`
+## Shared Artifacts
 
-**Instruction**: [instructions/add-feature.md](instructions/add-feature.md)
+Carry these references across phases:
 
-Add streaming output support (`--stream` flag) or REPL mode (`--repl` flag) to
-an existing CLI Skill project using constitution-compliant templates.
+- [`constitution.md`](constitution.md)
+- [`instructions/new.md`](instructions/new.md)
+- [`instructions/add-feature.md`](instructions/add-feature.md)
+- [`instructions/validate.md`](instructions/validate.md)
+- [`docs/release/skill-release-runbook.md`](docs/release/skill-release-runbook.md)
+- [`.github/workflows/release.yml`](.github/workflows/release.yml)
+- [`release/skill-release.config.json`](release/skill-release.config.json)
+- [`package.json`](package.json)
+- the target project path, if one exists
+- the selected optional feature, if the work is an extension
+- the validation report from the latest pass
 
-Feature additions must preserve the shared runtime contract, including the
-structured `help` subcommand, plain-text `--help`, user-scoped runtime
-directories, and `Active Context` semantics already present in the scaffold.
-
-**When to use**: The user asks you to add streaming or REPL support to an existing Skill (e.g., "add streaming to search-web").
-
-**What you need from the user**: Which feature to add (`stream` or `repl`) and the project path.
-
-## Constitution Reference
-
-**File**: [constitution.md](constitution.md)
-
-The constitution defines six Core Principles (CLI-First, Skill Contract, Text I/O Protocol, Composability, Simplicity, Rust Implementation) and Skill Structure Standards that all generated projects must follow.
-
-Consult the constitution when:
-
-- You need to make a decision not covered by the operation instructions.
-- You need to resolve ambiguity about what "compliant" means.
-- The user asks about Skill engineering standards.
-
-Do NOT modify `constitution.md`.
-
-## Template Files
-
-All templates are in the [templates/](templates/) directory with `.tpl` extension. Templates use `{{TOKEN_NAME}}` placeholder syntax (double-curly braces, SCREAMING_SNAKE_CASE). You replace these tokens with actual values during scaffolding.
-
-### Core Templates (used by `new`)
-
-| Template          | Generates                   | Purpose                                                     |
-| ----------------- | --------------------------- | ----------------------------------------------------------- |
-| `Cargo.toml.tpl`  | `{skill}/Cargo.toml`        | Rust package manifest with all required dependencies        |
-| `main.rs.tpl`     | `{skill}/src/main.rs`       | CLI entrypoint with clap, format dispatch                   |
-| `lib.rs.tpl`      | `{skill}/src/lib.rs`        | Core logic and multi-format serialization                   |
-| `help.rs.tpl`     | `{skill}/src/help.rs`       | Shared plain-text and structured help metadata/rendering    |
-| `context.rs.tpl`  | `{skill}/src/context.rs`    | Runtime directory resolution and Active Context persistence |
-| `SKILL.md.tpl`    | `{skill}/SKILL.md`          | Agent integration contract for the generated project        |
-| `cli_test.rs.tpl` | `{skill}/tests/cli_test.rs` | CLI integration tests                                       |
-| `README.md.tpl`   | `{skill}/README.md`         | Human-facing documentation                                  |
-
-### Feature Templates (used by `add-feature`)
-
-| Template        | Generates               | Purpose                                          |
-| --------------- | ----------------------- | ------------------------------------------------ |
-| `stream.rs.tpl` | `{skill}/src/stream.rs` | Streaming output module (YAML multi-doc, NDJSON) |
-| `repl.rs.tpl`   | `{skill}/src/repl.rs`   | REPL mode module                                 |
-
-## Important Notes
-
-- This Skill is **platform-agnostic**. It does not depend on any specific Agent platform (Claude Code, Cursor, etc.). Any Agent that can read files and write files can use it.
-- The Skill itself contains **no executable code**. You (the Agent) are the executor.
-- Generated projects require a **Rust toolchain** on the host machine for compilation. The Skill does not compile anything — you generate the source files and the user runs `cargo build`.
+Each phase may recover missing state from the filesystem, but it should prefer
+already known paths and user-confirmed intent when available.

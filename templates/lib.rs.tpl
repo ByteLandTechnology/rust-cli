@@ -1,3 +1,8 @@
+//! Baseline shared library for the generated package layout.
+//! Optional feature overlays may add package-local support modules on top of
+//! this baseline, but repository-owned CI and release automation remain
+//! external to generated skill packages.
+
 pub mod context;
 pub mod help;
 

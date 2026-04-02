@@ -5,15 +5,51 @@
     "SKILL.md",
     "README.md",
     "constitution.md",
+    "stages",
     "instructions",
     "templates",
+    "docs/release/skill-release-runbook.md",
+    ".github/workflows/release.yml",
+    "release/skill-release.config.json",
+    "scripts/release",
+    ".releaserc.json",
+    "package.json",
+    "package-lock.json",
     "CHANGELOG.md"
   ],
-  "sourceVersion": "1.1.0",
-  "sourceGitTag": "v1.1.0",
-  "sourceCommitSha": "1ab605c470a959db5b21a595560b46b242ce19ff",
+  "sourceVersion": "1.2.0",
+  "sourceGitTag": "v1.2.0",
+  "sourceCommitSha": "3ada80d3b32d5ff9b452bde0888404cac855df73",
   "destinationDirectory": "",
   "destinationBranch": "main",
   "mirrorMode": "exact_mirror",
-  "publishedAt": "2026-04-01T08:48:41.916Z"
+  "excludedPaths": [
+    ".specify",
+    "specs",
+    ".work"
+  ],
+  "generatedPackageBoundary": {
+    "packageLocalSupportExamples": [
+      "packaging-ready metadata",
+      "support fixtures",
+      "artifact manifests"
+    ],
+    "repositoryOwnedAutomation": [
+      ".github/workflows/release.yml",
+      "release/skill-release.config.json",
+      "scripts/release",
+      ".releaserc.json",
+      "package.json"
+    ]
+  },
+  "outputClassification": {
+    "repositoryOwnedPackagingEvidence": [
+      ".release-manifest.json",
+      ".work/release/last-publication-receipt.json"
+    ],
+    "finalDistributableArtifacts": [
+      "prepared single-skill publish tree"
+    ]
+  },
+  "publishedAt": "2026-04-02T02:23:46.333Z"
 }

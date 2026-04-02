@@ -7,7 +7,10 @@ Skill project by expanding the matching template and applying the documented
 source patches. Feature additions must preserve the generated runtime
 conventions already present in the scaffold, including plain-text `--help`,
 structured `help`, user-scoped runtime directories, Active Context support,
-and accurate structured-help metadata for newly enabled features.
+and accurate structured-help metadata for newly enabled features. When a
+feature request also changes the generated skill's user-facing purpose or
+positioning, route through the `description` stage before continuing with this
+operation.
 
 ## Inputs
 
@@ -55,6 +58,9 @@ Before making any edits:
      command surfaces already scaffolded into the project.
    - Keep `src/help.rs` synchronized by updating the global option list and
      `FeatureAvailability` values for the newly enabled feature.
+   - Keep capability-specific support files package-local to the generated
+     project. Repository-owned CI workflows, release scripts, and release
+     automation stay outside generated skill outputs.
 5. Run validation commands after the edits:
    - `cargo build`
    - `cargo test`

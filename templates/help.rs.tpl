@@ -191,6 +191,8 @@ fn top_level_help() -> HelpDocument {
         },
         description: vec![
             "{{DESCRIPTION}}".to_string(),
+            "This command surface reuses the approved description contract across Cargo metadata, SKILL.md, README, and help text.".to_string(),
+            "Package-local packaging-ready support may appear only when enabled capabilities require it; repository-owned CI automation remains outside generated skill packages.".to_string(),
             "Available subcommands: run, paths, context, help.".to_string(),
         ],
         examples: vec![
@@ -252,6 +254,7 @@ fn run_help() -> HelpDocument {
         },
         description: vec![
             "This is the primary leaf command used for validation.".to_string(),
+            "Package-local packaging-ready support files may appear only when enabled capabilities require them; repository-owned CI automation stays outside generated skill packages.".to_string(),
             "If required input is missing, the command returns a structured error instead of raw help text.".to_string(),
         ],
         examples: vec![

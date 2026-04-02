@@ -1,3 +1,7 @@
+//! Baseline CLI entrypoint for the generated package layout. Optional
+//! capabilities may extend the package with package-local support files, but
+//! repository-owned CI and release automation stay outside generated outputs.
+
 use clap::{ArgAction, Args, Parser, Subcommand, ValueEnum};
 use std::path::PathBuf;
 

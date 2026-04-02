@@ -6,7 +6,10 @@ Inspect an existing Rust CLI Skill project for compliance with the
 rust-cli constitution and report the results as a structured markdown
 table in the conversation. The validation workflow must cover both the original
 structure/build rules and the runtime-conventions surface introduced by feature
-`002-cli-runtime-conventions`.
+`002-cli-runtime-conventions`. It also verifies the generated package boundary:
+baseline files must exist, enabled capability overlays may add package-local
+support files, and repository-owned CI/release automation must not be treated
+as required generated output.
 
 ## Inputs
 
@@ -105,6 +108,15 @@ Inspect the root layout and create rows for `STRUCT-001` through `STRUCT-005`.
   - `PASS` when the file exists where expected.
   - `FAIL` when missing.
 - In the `Details` column, state the exact path that was found or missing.
+
+Also classify package-boundary expectations while reviewing structure:
+
+- baseline generated outputs are `SKILL.md`, `Cargo.toml`, `src/`, `tests/`,
+  and optional human-facing docs such as `README.md`
+- package-local packaging-ready metadata or support fixtures are allowed only
+  when the enabled capability requires them
+- repository-owned CI workflows, release scripts, and release automation are
+  not required generated outputs and should not be treated as missing files
 
 ### Step 3: Run Naming Checks
 

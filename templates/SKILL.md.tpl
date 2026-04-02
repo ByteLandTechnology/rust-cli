@@ -1,13 +1,16 @@
 ---
 name: '{{SKILL_NAME}}'
-description: '{{DESCRIPTION}}.'
+description: '{{DESCRIPTION}}'
 ---
 
 # {{SKILL_NAME}}
 
 ## Description
 
-{{DESCRIPTION}}.
+{{DESCRIPTION}}
+
+This generated Skill reuses the approved description contract across Cargo
+metadata, `SKILL.md`, README, and help text.
 
 ## Prerequisites
 
@@ -114,6 +117,9 @@ override_mechanisms:
 - Streaming may be added later with `--stream`.
 - REPL mode may be added later with `--repl`. When enabled, REPL help remains
   plain text only and the default REPL presentation is human-oriented.
+- Package-local packaging-ready metadata or support fixtures may be added by a
+  supported capability later, but repository-owned CI workflows and release
+  automation are not copied into generated skill packages by default.
 
 ## Errors
 

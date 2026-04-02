@@ -1,6 +1,9 @@
 # {{SKILL_NAME}}
 
-{{DESCRIPTION}}.
+{{DESCRIPTION}}
+
+This scaffold reuses the approved description contract across Cargo metadata,
+`SKILL.md`, README, and help text.
 
 ## Build
 
@@ -20,6 +23,16 @@ This scaffold follows the shared rust-cli runtime contract:
   and optional `logs`
 - `Active Context` is inspectable and can be persisted or overridden per
   invocation
+
+## Package Boundary
+
+The generated package includes the baseline skill files plus any package-local
+support files required by enabled capabilities. Repository-owned CI workflows,
+release scripts, and release automation stay in the source package that
+generated this scaffold and are not copied into the generated project.
+
+Package-local packaging-ready metadata or support fixtures should appear only
+when a supported capability or packaging path explicitly requires them.
 
 ## Commands
 

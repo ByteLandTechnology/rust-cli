@@ -1,3 +1,7 @@
+//! Runtime-directory and Active Context support for the generated package
+//! baseline. Package-local packaging-ready fixtures may reference these
+//! locations when a supported capability requires them.
+
 use anyhow::{anyhow, Context, Result};
 use directories::ProjectDirs;
 use serde::{Deserialize, Serialize};
